@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang=en>
+<meta charset=UTF-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>EcoTrack</title>
+<style>
+*{margin:0;padding:0}
+body{font:16px/1.5 system-ui,sans-serif;color:#333;max-width:600px;margin:auto;padding:1rem}
+h1{font-size:1.2rem;color:#251}
+p{margin-bottom:.3rem}
+input,select{width:100%;padding:.3rem;margin:.2rem 0;border:1px solid #ccc}
+button{padding:.4rem 1rem;background:#251;color:#fff;border:0;cursor:pointer}
+.h{background:#efe;padding:.5rem;text-align:center;margin-bottom:.5rem}
+.r{background:#efe;padding:.5rem;text-align:center;display:none;margin-top:.5rem}
+.r b{font-size:1.3rem;color:#251;display:block}
+label{font-size:.7rem}
+</style>
+<body>
+<div class=h>
+<h1>🌱 EcoTrack
+<p>Carbon Calculator
+</div>
+
+<form id=f>
+<label>Emails/day
+<input type=number id=e value=20 min=0>
+<label>Searches/day
+<input type=number id=s value=30 min=0>
+<label>Video hrs
+<input type=number id=v value=2 min=0 step=.5>
+<label>Device
+<select id=d>
+<option value=1>Phone
+<option value=1.5 selected>Laptop
+<option value=2>Desktop
+</select>
+<button>Calculate
+</form>
+
+<div id=r class=r>
+<b id=x>0</b>
+<p>kg CO₂/year
+<p id=m>
+</div>
+
+<script>
+f.onsubmit=_=>{
+_.preventDefault();
+let t=((+e.value*4+ +s.value*.2+ +v.value*55)*d.value*365/1e3).toFixed(1);
+x.textContent=t;
+m.textContent=t<50?'Great':t<100?'Good':t<200?'OK':'High';
+r.style.display='block'
+}
+</script>
